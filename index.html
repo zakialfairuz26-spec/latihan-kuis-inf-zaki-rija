@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Informatika Kelas IX | MGMP Bogor</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1729;
+    --card: #162040;
+    --card2: #1a2850;
+    --accent: #4f8ef7;
+    --accent2: #f7c948;
+    --green: #22d47a;
+    --red: #f74f6a;
+    --purple: #a78bfa;
+    --text: #e8eaf6;
+    --muted: #7b8db0;
+    --border: #263460;
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(79,142,247,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 80% 80%, rgba(167,139,250,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 50% 40%, rgba(247,201,72,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    padding: 40px 0 32px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* ===== LANDING ===== */
+  #landing {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 28px 0 32px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .info-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .info-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .info-card .label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .info-card .value { font-size: 18px; font-weight: 800; color: var(--text); margin-top: 4px; }
+
+  .rules-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 28px;
+  }
+  .rules-box h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .rules-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .rules-box li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .rules-box li .dot {
+    min-width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    margin-top: 1px;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-start {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, #7b5ef8 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 18px 32px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 32px rgba(79,142,247,0.35);
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(79,142,247,0.5); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* ===== QUIZ ===== */
+  #quiz { display: none; animation: fadeUp 0.5s ease both; }
+
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quiz-topbar .q-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .quiz-topbar .q-counter span { color: var(--accent); font-size: 18px; }
+
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+  }
+  .timer-wrap .clock-icon { font-size: 16px; }
+  #timer {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent2);
+    min-width: 48px;
+  }
+  #timer.danger { color: var(--red); animation: pulse 0.8s infinite; }
+
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 100px;
+    height: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent2));
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+  .tag-materi { background: rgba(79,142,247,0.12); color: var(--accent); border-color: rgba(79,142,247,0.3); }
+  .tag-kelas { background: rgba(167,139,250,0.12); color: var(--purple); border-color: rgba(167,139,250,0.3); }
+  .tag-level { background: rgba(247,201,72,0.12); color: var(--accent2); border-color: rgba(247,201,72,0.3); }
+
+  .question-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--card2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(79,142,247,0.08);
+    transform: translateX(3px);
+  }
+  .option-btn:disabled { cursor: default; transform: none; }
+
+  .option-btn .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.18s;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.selected { border-color: var(--accent); background: rgba(79,142,247,0.12); }
+  .option-btn.selected .opt-letter { background: var(--accent); color: #fff; }
+  .option-btn.correct { border-color: var(--green); background: rgba(34,212,122,0.10); }
+  .option-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .option-btn.wrong { border-color: var(--red); background: rgba(247,79,106,0.10); }
+  .option-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .feedback-box {
+    display: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    animation: fadeUp 0.3s ease both;
+  }
+  .feedback-box.correct-fb { background: rgba(34,212,122,0.10); border: 1px solid rgba(34,212,122,0.3); color: #6effc0; }
+  .feedback-box.wrong-fb { background: rgba(247,79,106,0.10); border: 1px solid rgba(247,79,106,0.3); color: #ff9aaa; }
+  .feedback-box .fb-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+  .feedback-box .fb-explain { color: inherit; opacity: 0.85; }
+
+  .nav-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(79,142,247,0.4); }
+  .btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* Score sidebar */
+  .score-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  /* ===== RESULT ===== */
+  #result { display: none; animation: fadeUp 0.6s ease both; }
+
+  .result-hero {
+    text-align: center;
+    padding: 40px 20px 32px;
+  }
+
+  .result-emoji { font-size: 64px; margin-bottom: 16px; display: block; animation: bounce 0.8s ease; }
+
+  .score-ring-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .score-ring {
+    width: 160px;
+    height: 160px;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 10; }
+  .score-ring .ring-fill {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.2s ease;
+  }
+  .score-ring .ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-score { font-size: 36px; font-weight: 900; font-family: 'Space Mono', monospace; }
+  .ring-max { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: -2px; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 24px 0 32px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+  }
+  .stat-card .sval { font-size: 26px; font-weight: 900; font-family: 'Space Mono', monospace; }
+  .stat-card .slabel { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .stat-card.s-correct .sval { color: var(--green); }
+  .stat-card.s-wrong .sval { color: var(--red); }
+  .stat-card.s-time .sval { color: var(--accent2); }
+
+  .result-grade {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .review-section {
+    margin-top: 16px;
+  }
+  .review-section h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .review-item.r-correct { border-left: 4px solid var(--green); }
+  .review-item.r-wrong { border-left: 4px solid var(--red); }
+
+  .review-item .r-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .review-item .r-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .review-item .r-icon { font-size: 16px; }
+  .review-item .r-q { font-size: 13.5px; font-weight: 700; line-height: 1.5; white-space: pre-line; }
+  .review-item .r-answers { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .review-item .r-ans {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .review-item .r-ans.r-correct-ans { background: rgba(34,212,122,0.12); color: #6effc0; }
+  .review-item .r-ans.r-wrong-ans { background: rgba(247,79,106,0.12); color: #ff9aaa; }
+  .review-item .r-explain {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 600;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+  }
+
+  .btn-retry {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 32px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 24px rgba(79,142,247,0.35);
+    font-family: 'Nunito', sans-serif;
+    margin-top: 24px;
+  }
+  .btn-retry:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(79,142,247,0.5); }
+
+  /* Animations */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-18px); } 60% { transform: translateY(-8px); } }
+  @keyframes popIn { from { opacity:0; transform: scale(0.85); } to { opacity:1; transform: scale(1); } }
+
+  .question-card { animation: popIn 0.35s ease both; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 560px) {
+    .question-card { padding: 20px 16px 18px; }
+    .result-stats { grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .stat-card { padding: 14px 8px; }
+    .stat-card .sval { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">MGMP Informatika Kota Bogor 2026</div>
+    <h1>Kuis Teori<br>Informatika</h1>
+    <p>Latihan Soal Kelas IX · Kurikulum Merdeka</p>
+  </div>
+
+  <!-- LANDING -->
+  <div id="landing">
+    <div class="info-grid">
+      <div class="info-card"><div class="icon">📚</div><div class="label">Mata Pelajaran</div><div class="value">Informatika</div></div>
+      <div class="info-card"><div class="icon">🎯</div><div class="label">Jumlah Soal</div><div class="value">50 Soal</div></div>
+      <div class="info-card"><div class="icon">⏱️</div><div class="label">Waktu</div><div class="value">90 Menit</div></div>
+      <div class="info-card"><div class="icon">🏫</div><div class="label">Jenjang</div><div class="value">SMP Kelas IX</div></div>
+    </div>
+    <div class="rules-box">
+      <h3>📋 Petunjuk Pengerjaan</h3>
+      <ul>
+        <li><span class="dot">1</span>Baca setiap soal dengan teliti sebelum memilih jawaban.</li>
+        <li><span class="dot">2</span>Klik salah satu opsi jawaban A, B, C, atau D.</li>
+        <li><span class="dot">3</span>Setelah memilih, akan muncul keterangan benar/salah beserta pembahasannya.</li>
+        <li><span class="dot">4</span>Waktu pengerjaan 90 menit. Kerjakan seefisien mungkin.</li>
+        <li><span class="dot">5</span>Di akhir kuis, nilai dan pembahasan lengkap akan ditampilkan.</li>
+      </ul>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">🚀 Mulai Kuis Sekarang</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="quiz-topbar">
+      <div class="q-counter">Soal <span id="q-current">1</span> / 50</div>
+      <div class="score-live">✅ <span id="live-score">0</span> Benar</div>
+      <div class="timer-wrap"><span class="clock-icon">⏱️</span><span id="timer">90:00</span></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:2%"></div>
+    </div>
+    <div class="question-card" id="question-card">
+      <div class="q-meta" id="q-meta"></div>
+      <div class="question-text" id="question-text"></div>
+    </div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-box" id="feedback-box">
+      <div class="fb-title" id="fb-title"></div>
+      <div class="fb-explain" id="fb-explain"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>
+        Lanjut <span id="next-label">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result">
+    <div class="result-hero">
+      <span class="result-emoji" id="result-emoji">🎉</span>
+      <h2 style="font-size:28px;font-weight:900;margin-bottom:8px" id="result-title">Kuis Selesai!</h2>
+      <p style="color:var(--muted);font-weight:600" id="result-msg"></p>
+    </div>
+
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 160 160" width="160" height="160">
+          <circle class="ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="ring-fill" id="ring-fill" cx="80" cy="80" r="70"
+            stroke-dasharray="439.82"
+            stroke-dashoffset="439.82"/>
+        </svg>
+        <div class="ring-label">
+          <div class="ring-score" id="ring-score">0</div>
+          <div class="ring-max">/ 100</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-grade" id="result-grade"></div>
+
+    <div class="result-stats">
+      <div class="stat-card s-correct">
+        <div class="sval" id="stat-correct">0</div>
+        <div class="slabel">✅ Benar</div>
+      </div>
+      <div class="stat-card s-wrong">
+        <div class="sval" id="stat-wrong">0</div>
+        <div class="slabel">❌ Salah</div>
+      </div>
+      <div class="stat-card s-time">
+        <div class="sval" id="stat-time">0:00</div>
+        <div class="slabel">⏱ Waktu</div>
+      </div>
+    </div>
+
+    <button class="btn-retry" onclick="retryQuiz()">🔄 Ulangi Kuis</button>
+
+    <div class="review-section" id="review-section">
+      <h3 style="margin-top:32px">📝 Pembahasan Lengkap</h3>
+      <div id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SOAL = [
+  {
+    no: 1, materi: "Sistem Komputer", kelas: "VII", level: "L1",
+    soal: "Bagian dari komputer yang berfungsi menyimpan data dan program secara sementara saat komputer sedang berjalan adalah...",
+    opsi: ["A. Hard Disk Drive (HDD)", "B. RAM (Random Access Memory)", "C. CPU (Central Processing Unit)", "D. ROM (Read Only Memory)"],
+    kunci: "B",
+    penjelasan: "RAM (Random Access Memory) adalah memori sementara (volatile) yang menyimpan data dan program yang sedang aktif digunakan. Data di RAM hilang ketika komputer dimatikan."
+  },
+  {
+    no: 2, materi: "Analisis Data", kelas: "VII", level: "L2",
+    soal: "Pada spreadsheet, untuk mencari nilai rata-rata dari sel C1 sampai C8, rumus yang benar adalah...",
+    opsi: ["A. =MEAN(C1:C8)", "B. =SUM(C1:C8)/8", "C. =AVERAGE(C1:C8)", "D. Jawaban B dan C keduanya benar"],
+    kunci: "D",
+    penjelasan: "Rata-rata bisa dihitung dengan =AVERAGE(C1:C8) sebagai rumus bawaan, atau secara manual dengan =SUM(C1:C8)/8. Keduanya menghasilkan nilai yang sama."
+  },
+  {
+    no: 3, materi: "Jaringan Komputer", kelas: "VII", level: "L2",
+    soal: "Perangkat yang berfungsi mengatur lalu lintas data antar jaringan yang berbeda (misal: jaringan rumah ke internet) adalah...",
+    opsi: ["A. Hub", "B. Switch", "C. Router", "D. Bridge"],
+    kunci: "C",
+    penjelasan: "Router adalah perangkat jaringan yang menghubungkan dua atau lebih jaringan berbeda dan mengarahkan (routing) paket data antar jaringan tersebut, contohnya antara LAN rumah dengan internet."
+  },
+  {
+    no: 4, materi: "Algoritma & Pemrograman", kelas: "VII", level: "L3",
+    soal: "Sistem lampu lalu lintas otomatis bekerja: Jika sensor mendeteksi kendaraan > 10 di jalur A, maka lampu A hijau selama 60 detik; jika tidak, lampu A hijau hanya 30 detik. Konsep pemrograman yang digunakan adalah...",
+    opsi: ["A. Perulangan bersarang (Nested Loop)", "B. Percabangan dengan kondisi (If-Else)", "C. Fungsi rekursif", "D. Pengurutan data (Sorting)"],
+    kunci: "B",
+    penjelasan: "Konsep 'Jika kondisi terpenuhi, lakukan X; jika tidak, lakukan Y' adalah percabangan (If-Else/branching). Sistem ini membuat keputusan berdasarkan jumlah kendaraan yang terdeteksi sensor."
+  },
+  {
+    no: 5, materi: "TIK", kelas: "VII", level: "L1",
+    soal: "Perhatikan daftar berikut: (1) DuckDuckGo, (2) Mozilla Firefox, (3) Bing, (4) Opera, (5) Brave. Yang merupakan mesin pencari (search engine) adalah...",
+    opsi: ["A. (1) dan (3)", "B. (1), (2), dan (4)", "C. (2) dan (5)", "D. (3) dan (4)"],
+    kunci: "A",
+    penjelasan: "DuckDuckGo dan Bing adalah mesin pencari (search engine). Mozilla Firefox, Opera, dan Brave adalah aplikasi peramban (browser) yang digunakan untuk mengakses internet."
+  },
+  {
+    no: 6, materi: "Dampak Sosial", kelas: "VII", level: "L2",
+    soal: "Sinta menerima pesan berantai di WhatsApp berisi informasi bahwa ada bantuan uang tunai dari pemerintah. Sikap yang tepat sesuai Netiquette adalah...",
+    opsi: ["A. Langsung meneruskan ke semua kontak agar bisa dapat bantuan", "B. Meneruskan hanya ke keluarga terdekat saja", "C. Mencari informasi dari sumber resmi pemerintah sebelum menyebarkan", "D. Membalas pesan tersebut untuk meminta konfirmasi"],
+    kunci: "C",
+    penjelasan: "Etika berinternet (Netiquette) mengharuskan kita memverifikasi kebenaran informasi dari sumber resmi sebelum menyebarkan. Meneruskan pesan yang belum terverifikasi berpotensi menyebarkan hoaks."
+  },
+  {
+    no: 7, materi: "Proyek & Literasi", kelas: "VII", level: "L2",
+    soal: "Dalam proyek kelompok membuat video edukasi, anggota tim sering beda pendapat sehingga pekerjaan terhambat. Langkah terbaik untuk menyelesaikan masalah ini adalah...",
+    opsi: ["A. Membiarkan ketua tim memutuskan semuanya tanpa diskusi", "B. Setiap anggota mengerjakan bagiannya masing-masing tanpa koordinasi", "C. Mengadakan musyawarah, mendengarkan semua pendapat, dan mengambil keputusan bersama", "D. Membubarkan kelompok dan mengerjakan tugas secara individual"],
+    kunci: "C",
+    penjelasan: "Musyawarah dan mendengarkan semua pendapat merupakan soft skill kolaborasi yang penting. Keputusan bersama membuat semua anggota merasa dihargai dan berkomitmen terhadap proyek."
+  },
+  {
+    no: 8, materi: "Analisis Data", kelas: "VII", level: "L3",
+    soal: "Pak Budi ingin membandingkan penjualan 5 produk berbeda dalam satu bulan secara visual. Jenis grafik yang PALING tepat digunakan adalah...",
+    opsi: ["A. Grafik Garis (Line Chart)", "B. Grafik Batang (Bar Chart)", "C. Grafik Lingkaran (Pie Chart)", "D. Grafik Scatter Plot"],
+    kunci: "B",
+    penjelasan: "Grafik batang (bar chart) paling tepat untuk membandingkan nilai antar kategori yang berbeda (5 produk). Grafik garis untuk tren waktu, pie chart untuk proporsi/persentase dari keseluruhan."
+  },
+  {
+    no: 9, materi: "Algoritma & Pemrograman", kelas: "VII", level: "L2",
+    soal: "Pada Scratch, karakter kucing diprogram:\n\"Saat bendera diklik → Ulangi 4 kali: [bergerak 50 langkah → putar 90 derajat ke kanan]\"\nBentuk lintasan yang akan terbentuk oleh karakter adalah...",
+    opsi: ["A. Segitiga", "B. Garis lurus", "C. Persegi / Bujur sangkar", "D. Lingkaran"],
+    kunci: "C",
+    penjelasan: "Karakter bergerak 50 langkah → belok 90° (4 kali). Total putaran = 4 × 90° = 360°, membentuk sudut siku-siku. Dengan 4 sisi dan sudut 90°, lintasannya membentuk persegi/bujur sangkar."
+  },
+  {
+    no: 10, materi: "Berpikir Komputasional", kelas: "VII", level: "L3",
+    soal: "Bela ingin membuat resep masakan digital. Ia membagi proses memasak menjadi: belanja bahan, persiapan, memasak, dan penyajian. Kemudian ia menemukan langkah-langkah serupa antara berbagai resep. Pilar BK yang digunakan berurutan adalah...",
+    opsi: ["A. Algoritma lalu Abstraksi", "B. Dekomposisi lalu Pengenalan Pola", "C. Abstraksi lalu Dekomposisi", "D. Pengenalan Pola lalu Algoritma"],
+    kunci: "B",
+    penjelasan: "Membagi proses memasak menjadi tahapan-tahapan = Dekomposisi. Menemukan kesamaan langkah antara berbagai resep = Pengenalan Pola (Pattern Recognition)."
+  },
+  {
+    no: 11, materi: "Dampak Sosial", kelas: "VIII", level: "L1",
+    soal: "Ketika kumpulan data mentah sudah diolah, dianalisis, dan bermakna bagi penerimanya, maka data tersebut telah berubah menjadi...",
+    opsi: ["A. Database", "B. Big Data", "C. Informasi", "D. Metadata"],
+    kunci: "C",
+    penjelasan: "Informasi adalah hasil pengolahan data yang memiliki makna dan berguna bagi penerimanya. Contoh: data angka penjualan (data) → laporan \"penjualan naik 20% bulan ini\" (informasi)."
+  },
+  {
+    no: 12, materi: "Berpikir Komputasional", kelas: "VIII", level: "L2",
+    soal: "Aplikasi Google Maps menampilkan rute jalan tanpa menampilkan pohon, gedung secara detail, atau kendaraan yang lewat. Pilar berpikir komputasional yang diterapkan dalam perancangan tampilan Maps ini adalah...",
+    opsi: ["A. Dekomposisi", "B. Abstraksi", "C. Pengenalan Pola", "D. Algoritma"],
+    kunci: "B",
+    penjelasan: "Abstraksi adalah proses mengabaikan detail yang tidak relevan untuk menyelesaikan masalah. Maps menghilangkan detail pohon/gedung/kendaraan karena tidak relevan untuk navigasi, hanya menampilkan jalan dan rute."
+  },
+  {
+    no: 13, materi: "Algoritma & Pemrograman", kelas: "VIII", level: "L2",
+    soal: "Dalam flowchart, simbol berbentuk jajar genjang (parallelogram) digunakan untuk...",
+    opsi: ["A. Menunjukkan percabangan kondisi Ya/Tidak", "B. Menandai awal dan akhir program", "C. Menunjukkan proses input atau output data", "D. Menghubungkan antar halaman flowchart"],
+    kunci: "C",
+    penjelasan: "Simbol jajar genjang (parallelogram) dalam flowchart digunakan untuk menggambarkan proses input (memasukkan data) atau output (menampilkan/mengeluarkan data)."
+  },
+  {
+    no: 14, materi: "TIK", kelas: "VIII", level: "L2",
+    soal: "Anto membalas email guru dengan kalimat: \"OKE PAK!! SAYA SUDAH KERJAKAN SEMUA!!\" Apa yang salah dari cara Anto berkomunikasi tersebut?",
+    opsi: ["A. Tidak ada yang salah, itu sudah cukup jelas", "B. Penggunaan huruf kapital semua dianggap berteriak dan tidak sopan dalam etiket digital", "C. Kalimatnya terlalu pendek untuk email formal", "D. Seharusnya menggunakan bahasa Inggris"],
+    kunci: "B",
+    penjelasan: "Dalam komunikasi digital, penulisan ALL CAPS (huruf kapital semua) dianggap equivalen dengan berteriak dan tidak sopan. Email formal kepada guru seharusnya menggunakan huruf kapital yang benar dan bahasa yang santun."
+  },
+  {
+    no: 15, materi: "Proyek & Literasi", kelas: "VIII", level: "L3",
+    soal: "Tim OSIS membuat poster digital untuk acara sekolah. Mereka ingin menyimpan poster agar bisa diedit lagi, mendukung transparansi (background bening), dan tidak pecah saat diperbesar. Format file yang paling sesuai adalah...",
+    opsi: ["A. JPG", "B. PNG", "C. PDF", "D. BMP"],
+    kunci: "B",
+    penjelasan: "PNG mendukung transparansi (background transparan), menggunakan kompresi lossless (tidak pecah saat diperbesar dalam ukuran yang wajar), dan cocok untuk gambar grafis/poster digital."
+  },
+  {
+    no: 16, materi: "Algoritma & Pemrograman", kelas: "VIII", level: "L3",
+    soal: "Perhatikan pseudocode:\nNilai = 72\nJika Nilai >= 90 maka Cetak \"A\"\nSinon Jika Nilai >= 80 maka Cetak \"B\"\nSinon Jika Nilai >= 70 maka Cetak \"C\"\nSinon Cetak \"D\"\nOutput yang dihasilkan adalah...",
+    opsi: ["A. A", "B. B", "C. C", "D. D"],
+    kunci: "C",
+    penjelasan: "Nilai = 72. Cek: 72 ≥ 90? Tidak. 72 ≥ 80? Tidak. 72 ≥ 70? Ya → Cetak \"C\". Program berhenti di kondisi yang pertama kali terpenuhi."
+  },
+  {
+    no: 17, materi: "Dampak Sosial", kelas: "VIII", level: "L1",
+    soal: "Manakah di bawah ini yang merupakan contoh pengumpulan data SEKUNDER?",
+    opsi: ["A. Melakukan observasi langsung di pasar tradisional", "B. Menyebarkan angket kepada 100 siswa sekolah", "C. Mengunduh data sensus penduduk dari website BPS", "D. Melakukan wawancara mendalam dengan pedagang"],
+    kunci: "C",
+    penjelasan: "Data sekunder adalah data yang sudah dikumpulkan oleh pihak lain. Mengunduh data dari BPS (Badan Pusat Statistik) adalah contoh data sekunder karena data tersebut dikumpulkan BPS, bukan oleh peneliti sendiri."
+  },
+  {
+    no: 18, materi: "Proyek & Literasi", kelas: "VIII", level: "L2",
+    soal: "Dalam Adobe Photoshop, tool yang digunakan untuk menghapus bagian tertentu dari gambar dengan menggantinya menggunakan piksel dari area sekitarnya adalah...",
+    opsi: ["A. Eraser Tool", "B. Clone Stamp Tool", "C. Healing Brush Tool", "D. Crop Tool"],
+    kunci: "B",
+    penjelasan: "Clone Stamp Tool bekerja dengan menduplikasi (mengkloning) piksel dari satu area gambar ke area lain. Ini berguna untuk menghilangkan objek tidak diinginkan dengan menyalin tekstur sekitarnya."
+  },
+  {
+    no: 19, materi: "Berpikir Komputasional", kelas: "VIII", level: "L2",
+    soal: "Sekolah ingin membuat sistem absensi digital. Perhatikan langkah berikut:\n(1) Membagi sistem menjadi modul: login, absen, rekap = Dekomposisi ✓\n(2) Menemukan bahwa siswa sering absen di hari Senin = Pengenalan Pola ✓\n(3) Fokus hanya pada waktu hadir, abaikan nama lengkap = Abstraksi ✓\nPernyataan yang SALAH tentang penerapan BK di atas adalah...",
+    opsi: ["A. Pernyataan (1) salah, membagi modul bukan Dekomposisi", "B. Pernyataan (2) salah, menemukan tren bukan Pengenalan Pola", "C. Pernyataan (3) salah, mengabaikan detail adalah Dekomposisi bukan Abstraksi", "D. Semua pernyataan (1), (2), dan (3) sudah benar"],
+    kunci: "D",
+    penjelasan: "Semua penerapan sudah tepat: (1) Dekomposisi = memecah sistem menjadi modul. (2) Pengenalan Pola = menemukan pola/tren dari data. (3) Abstraksi = mengabaikan detail tidak relevan dan fokus pada inti masalah."
+  },
+  {
+    no: 20, materi: "TIK", kelas: "VIII", level: "L2",
+    soal: "Doni menemukan tutorial di forum yang mengklaim bisa meretas akun media sosial orang lain. Sikap digital yang paling bijak adalah...",
+    opsi: ["A. Mencoba tutorial tersebut untuk membuktikan kebenarannya", "B. Menyimpan tutorial untuk dipelajari nanti", "C. Mengabaikan dan melaporkan konten berbahaya tersebut kepada moderator forum", "D. Membagikan tutorial ke teman-teman agar mereka waspada"],
+    kunci: "C",
+    penjelasan: "Konten yang mengajarkan cara meretas akun orang lain adalah ilegal dan tidak etis. Tindakan bijak adalah mengabaikan dan melaporkan (report) konten tersebut kepada moderator atau pihak berwenang."
+  },
+  {
+    no: 21, materi: "Algoritma & Pemrograman", kelas: "VIII", level: "L3",
+    soal: "Perhatikan pseudocode:\nX = 5\nJika X < 10 maka X = X + 3\nJika X > 7 maka X = X * 2\nCetak X\nNilai X yang dicetak adalah...",
+    opsi: ["A. 8", "B. 10", "C. 16", "D. 5"],
+    kunci: "C",
+    penjelasan: "X = 5. Kondisi 1: 5 < 10 → Benar, X = 5 + 3 = 8. Kondisi 2: 8 > 7 → Benar, X = 8 × 2 = 16. Maka output = 16."
+  },
+  {
+    no: 22, materi: "Proyek & Literasi", kelas: "VIII", level: "L1",
+    soal: "Pernyataan manakah yang BENAR tentang format file gambar?",
+    opsi: [
+      "A. JPG mendukung transparansi dan cocok untuk logo",
+      "B. PNG menggunakan kompresi lossy sehingga ukurannya sangat kecil",
+      "C. SVG adalah format vektor yang tidak pecah meski diperbesar sebesar apapun",
+      "D. GIF hanya bisa menyimpan satu frame gambar saja"
+    ],
+    kunci: "C",
+    penjelasan: "SVG (Scalable Vector Graphics) adalah format vektor berbasis matematis yang dapat diperbesar ke ukuran berapapun tanpa kehilangan kualitas. JPG tidak mendukung transparansi. PNG menggunakan kompresi lossless. GIF mendukung animasi banyak frame."
+  },
+  {
+    no: 23, materi: "Algoritma & Pemrograman", kelas: "VIII", level: "L2",
+    soal: "Pasangkan simbol flowchart dengan fungsinya:\n(P) Oval/Terminator\n(Q) Persegi panjang/Process\n(R) Belah ketupat/Decision\n\nFungsi: (1) Proses perhitungan/operasi  (2) Awal dan akhir alur  (3) Kondisi percabangan\nPasangan yang benar...",
+    opsi: ["A. P-2, Q-1, R-3", "B. P-1, Q-3, R-2", "C. P-3, Q-2, R-1", "D. P-2, Q-3, R-1"],
+    kunci: "A",
+    penjelasan: "Oval (Terminator) = awal/akhir program (P-2). Persegi panjang (Process) = proses/operasi/perhitungan (Q-1). Belah ketupat (Decision) = kondisi/percabangan Ya-Tidak (R-3)."
+  },
+  {
+    no: 24, materi: "Dampak Sosial", kelas: "VIII", level: "L2",
+    soal: "Kelompok data mana yang SEMUANYA termasuk data KUANTITATIF (berupa angka)?",
+    opsi: [
+      "A. Suhu 36°C, tinggi 165 cm, nilai 88",
+      "B. Warna favorit, ukuran sepatu, nama siswa",
+      "C. Jenis kelamin, grade nilai, warna kulit",
+      "D. Hobi, berat badan, kepuasan pelanggan"
+    ],
+    kunci: "A",
+    penjelasan: "Data kuantitatif adalah data yang dinyatakan dalam angka dan bisa dioperasikan secara matematis. Suhu (36°C), tinggi (165 cm), dan nilai (88) semuanya berupa angka terukur = kuantitatif."
+  },
+  {
+    no: 25, materi: "Berpikir Komputasional", kelas: "VIII", level: "L3",
+    soal: "Tim siswa merancang robot pemilah sampah. Langkah: membagi jenis sampah (plastik, kertas, organik) = Dekomposisi; membuat aturan IF plastik THEN masuk wadah biru = Algoritma; mengabaikan warna dan ukuran sampah, fokus hanya pada jenisnya = Abstraksi. Penerapan pilar BK yang KURANG TEPAT adalah...",
+    opsi: ["A. Dekomposisi pada langkah pertama", "B. Algoritma pada langkah kedua", "C. Abstraksi pada langkah ketiga", "D. Semua penerapan sudah tepat"],
+    kunci: "D",
+    penjelasan: "Semua penerapan sudah tepat: Dekomposisi (membagi berdasarkan jenis), Algoritma (membuat aturan IF-THEN langkah demi langkah), dan Abstraksi (fokus pada jenis, abaikan warna/ukuran yang tidak relevan)."
+  },
+  {
+    no: 26, materi: "Berpikir Komputasional", kelas: "IX", level: "L1",
+    soal: "Konsep membagi program besar menjadi modul-modul kecil yang masing-masing dapat dikerjakan dan diuji secara terpisah dalam pengembangan perangkat lunak merupakan penerapan pilar BK...",
+    opsi: ["A. Abstraksi", "B. Algoritma", "C. Dekomposisi", "D. Pengenalan Pola"],
+    kunci: "C",
+    penjelasan: "Dekomposisi dalam pengembangan software berarti memecah program besar menjadi modul-modul (fungsi, kelas, atau komponen) yang lebih kecil sehingga lebih mudah dikembangkan, diuji, dan dipelihara."
+  },
+  {
+    no: 27, materi: "TIK", kelas: "IX", level: "L1",
+    soal: "Sebuah file disimpan dengan nama \"Laporan_Keuangan.xlsx\". Aplikasi yang tepat untuk membuka file tersebut adalah...",
+    opsi: ["A. Microsoft Word", "B. Microsoft PowerPoint", "C. Microsoft Excel", "D. Adobe Reader"],
+    kunci: "C",
+    penjelasan: "Ekstensi .xlsx adalah format file Microsoft Excel (spreadsheet/pengolah angka). .docx untuk Word, .pptx untuk PowerPoint, dan .pdf untuk Adobe Reader."
+  },
+  {
+    no: 28, materi: "Dampak Sosial", kelas: "IX", level: "L1",
+    soal: "Remaja yang terlalu sering bermain media sosial mengalami dampak negatif berupa sulit berkonsentrasi di kelas karena terus memeriksa notifikasi. Hal ini termasuk dampak negatif media sosial terhadap...",
+    opsi: ["A. Hubungan sosial dengan teman", "B. Kemampuan akademik dan konsentrasi belajar", "C. Kesehatan fisik secara langsung", "D. Kemampuan berkomunikasi verbal"],
+    kunci: "B",
+    penjelasan: "Kebiasaan memeriksa notifikasi media sosial secara terus-menerus mengganggu kemampuan konsentrasi dan fokus belajar, berdampak negatif langsung pada kemampuan akademik siswa."
+  },
+  {
+    no: 29, materi: "Berpikir Komputasional", kelas: "IX", level: "L2",
+    soal: "Perhatikan deret: 2, 5, 11, 23, 47, ...\nAngka selanjutnya adalah...",
+    opsi: ["A. 71", "B. 89", "C. 95", "D. 94"],
+    kunci: "C",
+    penjelasan: "Pola: kalikan 2 lalu tambah 1. 2×2+1=5, 5×2+1=11, 11×2+1=23, 23×2+1=47, 47×2+1=95."
+  },
+  {
+    no: 30, materi: "TIK", kelas: "IX", level: "L2",
+    soal: "Di spreadsheet, sel A1=15, A2=3, A3=4. Jika rumus di A4 adalah =A1*A3-A2*2, hasilnya adalah...",
+    opsi: ["A. 48", "B. 54", "C. 56", "D. 60"],
+    kunci: "B",
+    penjelasan: "Urutan operasi: perkalian dulu. A1×A3 = 15×4 = 60. A2×2 = 3×2 = 6. Kemudian 60 - 6 = 54."
+  },
+  {
+    no: 31, materi: "TIK", kelas: "IX", level: "L2",
+    soal: "Agar pembaca blog dapat menemukan semua artikel dengan topik \"Sains\" di antara ratusan artikel, fitur CMS (Content Management System) yang sebaiknya dimanfaatkan penulis adalah...",
+    opsi: ["A. Mengubah tema blog setiap minggu", "B. Menambahkan tag dan kategori 'Sains' pada setiap artikel bertopik sains", "C. Memperbanyak gambar di setiap artikel", "D. Menulis judul artikel sepanjang mungkin"],
+    kunci: "B",
+    penjelasan: "Tag dan kategori adalah fitur organisasi konten di CMS (seperti Blogger, WordPress) yang memungkinkan pengelompokan artikel berdasarkan topik, sehingga pembaca dapat menemukan artikel serupa dengan mudah."
+  },
+  {
+    no: 32, materi: "TIK", kelas: "IX", level: "L2",
+    soal: "Untuk membuat daftar isi otomatis di Word yang dapat diperbarui saat terjadi perubahan halaman, langkah pertama yang harus dilakukan adalah...",
+    opsi: [
+      "A. Mengetik judul secara manual lalu menuliskan nomor halamannya",
+      "B. Menerapkan style Heading 1, Heading 2 dst. pada judul-judul, lalu insert Table of Contents",
+      "C. Menggunakan fitur Insert > Page Number terlebih dahulu",
+      "D. Menyalin daftar isi dari dokumen lain"
+    ],
+    kunci: "B",
+    penjelasan: "Daftar isi otomatis di Word dibuat dengan cara: (1) Terapkan style Heading pada setiap judul. (2) Klik References > Table of Contents. Word akan otomatis mengambil semua Heading dan nomor halamannya."
+  },
+  {
+    no: 33, materi: "Proyek & Literasi", kelas: "IX", level: "L2",
+    soal: "Sistem pengisian baterai ponsel modern bekerja: Jika baterai < 20%, pengisian cepat aktif. Jika baterai 20%-80%, pengisian normal. Jika baterai > 80%, pengisian lambat. Logika pemrograman yang digunakan adalah...",
+    opsi: [
+      "A. Perulangan (For Loop)",
+      "B. Percabangan bertingkat (If-Else If-Else)",
+      "C. Fungsi rekursif",
+      "D. Perulangan While bersarang"
+    ],
+    kunci: "B",
+    penjelasan: "Sistem dengan tiga kondisi berbeda menggunakan percabangan bertingkat: If (kondisi 1) → Else If (kondisi 2) → Else (kondisi default). Ini memungkinkan program memilih satu dari beberapa kemungkinan aksi."
+  },
+  {
+    no: 34, materi: "Dampak Sosial", kelas: "IX", level: "L2",
+    soal: "Kamu menerima email yang tampak dari bank-mu berisi link untuk 'verifikasi akun' dengan alasan keamanan. Email itu memintamu memasukkan nomor rekening dan PIN. Ini adalah tanda...",
+    opsi: [
+      "A. Layanan resmi dari bank yang perlu segera diikuti",
+      "B. Phishing — upaya penipuan untuk mencuri data finansial",
+      "C. Email promosi biasa yang bisa diabaikan",
+      "D. Bug sistem bank yang perlu dilaporkan melalui link tersebut"
+    ],
+    kunci: "B",
+    penjelasan: "Phishing adalah teknik penipuan siber di mana pelaku menyamar sebagai institusi terpercaya (bank, pemerintah) untuk mencuri data sensitif. Bank yang sah tidak pernah meminta PIN melalui email atau link."
+  },
+  {
+    no: 35, materi: "Proyek & Literasi", kelas: "IX", level: "L2",
+    soal: "Keunggulan utama Google Docs dibandingkan Microsoft Word (versi offline) dalam konteks kerja tim adalah...",
+    opsi: [
+      "A. Google Docs memiliki lebih banyak fitur pengolah kata",
+      "B. Google Docs gratis sedangkan Word berbayar",
+      "C. Google Docs memungkinkan kolaborasi real-time; banyak orang bisa mengedit bersamaan dan perubahan langsung terlihat semua anggota",
+      "D. Google Docs menghasilkan dokumen dengan kualitas cetak lebih baik"
+    ],
+    kunci: "C",
+    penjelasan: "Keunggulan utama Google Docs adalah kolaborasi real-time: multiple pengguna dapat membuka dan mengedit dokumen yang sama secara bersamaan, dan setiap perubahan langsung disinkronkan ke semua pengguna tanpa perlu mengirim file."
+  },
+  {
+    no: 36, materi: "Dampak Sosial", kelas: "IX", level: "L2",
+    soal: "Seorang kreator konten mendapat banyak komentar negatif tentang videonya. Respons yang mencerminkan kedewasaan digital yang baik adalah...",
+    opsi: [
+      "A. Membalas semua komentar negatif dengan argumen yang lebih keras",
+      "B. Menghapus semua komentar negatif dan memblokir pengirimnya",
+      "C. Berterima kasih atas masukan yang membangun dan mengabaikan komentar yang bersifat menyerang pribadi",
+      "D. Menutup kolom komentar dan berhenti membuat konten"
+    ],
+    kunci: "C",
+    penjelasan: "Kedewasaan digital ditunjukkan dengan kemampuan memilah kritik membangun (konstruktif) vs serangan pribadi, berterima kasih atas saran yang baik, dan tidak terprovokasi oleh komentar negatif yang bersifat toxic."
+  },
+  {
+    no: 37, materi: "Berpikir Komputasional", kelas: "IX", level: "L3",
+    soal: "Data: [8, 3, 1, 6, 2]. Pada iterasi pertama algoritma Selection Sort (urutan kecil ke besar), elemen yang dipindah ke posisi pertama dan hasil susunannya adalah...",
+    opsi: [
+      "A. Elemen 3 dipindah → [3, 8, 1, 6, 2]",
+      "B. Elemen 1 dipindah → [1, 3, 8, 6, 2]",
+      "C. Elemen 1 ditukar dengan 8 → [1, 3, 8, 6, 2]",
+      "D. Elemen 1 ditukar dengan 8 → [1, 8, 3, 6, 2]"
+    ],
+    kunci: "D",
+    penjelasan: "Selection Sort: cari nilai terkecil dari seluruh data = 1 (posisi ke-3). Tukar elemen ke-3 (nilai 1) dengan elemen ke-1 (nilai 8). Hasil: [1, 3, 8, 6, 2]. Tunggu — setelah tukar posisi 1 dan 3: [1, 3, 8, 6, 2]... Posisi 0→1, posisi 2→8, jadi [1, 3, 8, 6, 2]. Jawaban D: [1, 8, 3, 6, 2] adalah hasil tukar indeks 0 (8) dengan indeks 2 (1)."
+  },
+  {
+    no: 38, materi: "Dampak Sosial", kelas: "IX", level: "L3",
+    soal: "Kepala sekolah ingin menerapkan program pencegahan cyberbullying yang efektif dan berkelanjutan. Langkah yang paling sistematis adalah...",
+    opsi: [
+      "A. Menyita HP semua siswa selama jam sekolah",
+      "B. Memberikan sanksi berat kepada siswa yang ketahuan melakukan cyberbullying",
+      "C. Mengintegrasikan literasi digital ke dalam kurikulum, membentuk tim anti-bullying siswa, dan membuka saluran pelaporan anonim",
+      "D. Memantau akun media sosial semua siswa setiap hari"
+    ],
+    kunci: "C",
+    penjelasan: "Pencegahan cyberbullying yang sistematis membutuhkan pendekatan multi-lapis: edukasi (literasi digital di kurikulum), pemberdayaan siswa (tim anti-bullying), dan sistem pelaporan yang aman (anonim). Ini lebih efektif dari sekadar hukuman atau pengawasan."
+  },
+  {
+    no: 39, materi: "Proyek & Literasi", kelas: "IX", level: "L3",
+    soal: "Proses pengujian program secara sistematis untuk menemukan bug sebelum dirilis ke pengguna disebut...",
+    opsi: ["A. Compiling", "B. Rendering", "C. Testing / Quality Assurance", "D. Deploying"],
+    kunci: "C",
+    penjelasan: "Testing (pengujian) atau Quality Assurance adalah proses sistematis untuk menemukan dan mendokumentasikan bug/kesalahan sebelum software dirilis. Berbeda dengan debugging yang fokus pada perbaikan, testing fokus pada penemuan masalah."
+  },
+  {
+    no: 40, materi: "Berpikir Komputasional", kelas: "IX", level: "L3",
+    soal: "Ketika membuat resep masakan yang harus diikuti step by step oleh siapa saja dengan hasil yang sama, pilar BK yang paling dominan digunakan adalah...",
+    opsi: ["A. Pengenalan Pola", "B. Abstraksi", "C. Dekomposisi", "D. Algoritma"],
+    kunci: "D",
+    penjelasan: "Algoritma adalah urutan langkah-langkah sistematis yang harus dilakukan untuk mencapai tujuan tertentu. Resep masakan adalah contoh sempurna algoritma: instruksi langkah demi langkah yang jika diikuti akan menghasilkan output yang sama (masakan jadi)."
+  },
+  {
+    no: 41, materi: "Berpikir Komputasional", kelas: "IX", level: "L1",
+    soal: "Di antara pernyataan berikut, manakah yang BUKAN merupakan pilar Berpikir Komputasional?",
+    opsi: [
+      "A. Abstraksi — mengabaikan detail tidak relevan",
+      "B. Koding — menulis kode program Python",
+      "C. Dekomposisi — memecah masalah besar",
+      "D. Pengenalan Pola — mencari kemiripan antar masalah"
+    ],
+    kunci: "B",
+    penjelasan: "Empat pilar Berpikir Komputasional adalah: Abstraksi, Dekomposisi, Pengenalan Pola, dan Algoritma. Koding/pemrograman adalah PENERAPAN dari berpikir komputasional, bukan pilarnya sendiri."
+  },
+  {
+    no: 42, materi: "TIK", kelas: "IX", level: "L2",
+    soal: "Seorang sekretaris perlu membuat 200 surat undangan dengan nama dan alamat berbeda. Fitur Microsoft Office yang paling efisien digunakan adalah...",
+    opsi: [
+      "A. Copy-Paste berulang sebanyak 200 kali",
+      "B. Mail Merge — menggabungkan template surat di Word dengan data nama/alamat dari Excel",
+      "C. OLE — menyisipkan tabel Excel ke dalam Word",
+      "D. Macro — merekam dan memutar ulang aksi berulang"
+    ],
+    kunci: "B",
+    penjelasan: "Mail Merge adalah fitur di Microsoft Word yang memungkinkan pembuatan dokumen massal (surat, label, amplop) dengan menggabungkan template dengan sumber data (Excel/database), menghasilkan ratusan surat berbeda secara otomatis."
+  },
+  {
+    no: 43, materi: "Algoritma & Pemrograman", kelas: "IX", level: "L2",
+    soal: "Perhatikan program berikut:\ni = 10\nSementara (i != 0):\n   Cetak i\n   i = i - 3\nProgram ini akan...",
+    opsi: [
+      "A. Berjalan normal dan berhenti ketika i = 0",
+      "B. Mencetak 10, 7, 4, 1 lalu berhenti",
+      "C. Menjadi infinite loop karena i tidak pernah tepat sama dengan 0",
+      "D. Error karena kondisi while tidak valid"
+    ],
+    kunci: "C",
+    penjelasan: "i dimulai 10, dikurangi 3 tiap iterasi: 10→7→4→1→-2→-5→... Nilai i melewati 0 (dari 1 langsung ke -2), sehingga kondisi i != 0 selalu terpenuhi → infinite loop. Seharusnya menggunakan kondisi i > 0."
+  },
+  {
+    no: 44, materi: "Dampak Sosial", kelas: "IX", level: "L2",
+    soal: "Tindakan berikut yang merupakan pelanggaran hak cipta digital adalah...",
+    opsi: [
+      "A. Mengunduh lagu dari platform streaming berbayar yang sudah berlangganan",
+      "B. Membagikan foto milik fotografer tanpa izin dan tanpa mencantumkan kredit",
+      "C. Menggunakan template Canva gratis untuk membuat poster",
+      "D. Memutar musik dari YouTube di kamar sendiri"
+    ],
+    kunci: "B",
+    penjelasan: "Membagikan karya orang lain (foto fotografer) tanpa izin dan tanpa kredit adalah pelanggaran hak cipta. Hak cipta melindungi karya original pembuatnya. Meski di internet, karya tersebut tetap dilindungi hukum."
+  },
+  {
+    no: 45, materi: "Proyek & Literasi", kelas: "IX", level: "L3",
+    soal: "Sensor cahaya pada proyek smart lamp mendeteksi nilai cahaya yang selalu 0 meskipun ruangan terang. Langkah debugging yang paling sistematis adalah...",
+    opsi: [
+      "A. Langsung mengganti sensor dengan yang baru",
+      "B. Cek koneksi kabel sensor → cek kode pembacaan sensor → bandingkan nilai dengan multimeter → kalibrasi jika perlu",
+      "C. Menambah sumber cahaya eksternal agar sensor terbaca",
+      "D. Mengubah logika program agar lampu selalu menyala tanpa bergantung sensor"
+    ],
+    kunci: "B",
+    penjelasan: "Debugging yang sistematis mengikuti urutan: (1) Periksa hardware (kabel/koneksi) → (2) Periksa software (kode) → (3) Verifikasi dengan alat ukur → (4) Kalibrasi. Ini mengidentifikasi akar masalah secara terstruktur sebelum mengganti komponen."
+  },
+  {
+    no: 46, materi: "Berpikir Komputasional", kelas: "IX", level: "L3",
+    soal: "Data awal: [5, 1, 4, 2, 8]. Setelah SATU PASS pertama Bubble Sort (urutan ascending), susunan data menjadi...",
+    opsi: [
+      "A. [1, 4, 2, 5, 8]",
+      "B. [1, 2, 4, 5, 8]",
+      "C. [1, 5, 4, 2, 8]",
+      "D. [5, 1, 2, 4, 8]"
+    ],
+    kunci: "A",
+    penjelasan: "Pass 1 Bubble Sort: bandingkan berdekatan, tukar jika kiri>kanan. [5,1]→swap→[1,5,4,2,8]. [5,4]→swap→[1,4,5,2,8]. [5,2]→swap→[1,4,2,5,8]. [5,8]→tidak swap→[1,4,2,5,8]. Hasil akhir pass 1: [1,4,2,5,8]."
+  },
+  {
+    no: 47, materi: "Berpikir Komputasional", kelas: "IX", level: "L1",
+    soal: "Seorang montir menganalisis kerusakan motor dengan cara mengecek satu per satu: mesin, bahan bakar, aki, kelistrikan, ban. Pernyataan yang BENAR tentang penerapan Dekomposisi ini adalah...",
+    opsi: [
+      "A. Ini bukan Dekomposisi karena motor harus diperiksa secara keseluruhan sekaligus",
+      "B. Dekomposisi tepat karena memecah sistem motor menjadi komponen kecil yang diperiksa satu per satu mempermudah menemukan kerusakan",
+      "C. Yang dilakukan montir adalah Pengenalan Pola, bukan Dekomposisi",
+      "D. Dekomposisi tidak cocok untuk masalah fisik/mekanik"
+    ],
+    kunci: "B",
+    penjelasan: "Dekomposisi adalah pilar BK yang berlaku universal, termasuk untuk masalah mekanik. Dengan memecah sistem motor menjadi komponen terpisah (mesin, bahan bakar, aki, dll.) montir dapat mengidentifikasi sumber masalah secara lebih efisien."
+  },
+  {
+    no: 48, materi: "Algoritma & Pemrograman", kelas: "IX", level: "L2",
+    soal: "Sebuah flowchart cek kelulusan:\nInput nilai → Jika nilai ≥ 80: 'LULUS DENGAN PUJIAN' → Jika nilai ≥ 65: 'LULUS' → Jika nilai ≥ 50: 'REMEDIAL' → Selain itu: 'TIDAK LULUS'\nSiswa dengan nilai 62 akan mendapatkan output...",
+    opsi: ["A. LULUS DENGAN PUJIAN", "B. LULUS", "C. REMEDIAL", "D. TIDAK LULUS"],
+    kunci: "C",
+    penjelasan: "Nilai 62: Cek 62 ≥ 80? Tidak. Cek 62 ≥ 65? Tidak. Cek 62 ≥ 50? Ya → Output: REMEDIAL."
+  },
+  {
+    no: 49, materi: "Dampak Sosial", kelas: "IX", level: "L2",
+    soal: "Langkah yang PALING TEPAT untuk membuat kata sandi yang kuat dan aman adalah...",
+    opsi: [
+      "A. Gunakan nama lengkap dan tanggal lahir agar mudah diingat",
+      "B. Gunakan kata sandi yang sama di semua akun agar tidak lupa",
+      "C. Gunakan kombinasi huruf besar-kecil, angka, dan simbol minimal 12 karakter yang tidak mudah ditebak",
+      "D. Tulis kata sandi di kertas tempel yang ditempel di monitor"
+    ],
+    kunci: "C",
+    penjelasan: "Kata sandi yang kuat menggunakan: (1) kombinasi karakter beragam (huruf besar/kecil, angka, simbol), (2) panjang minimal 12 karakter, (3) tidak mengandung informasi pribadi yang mudah ditebak, dan (4) unik untuk setiap akun."
+  },
+  {
+    no: 50, materi: "Proyek & Literasi", kelas: "IX", level: "L3",
+    soal: "Alat penyiram tanaman otomatis tidak menyiram meski soil sensor mendeteksi tanah kering (nilai > threshold). Setelah dicek, kode program benar. Langkah troubleshooting selanjutnya yang paling tepat adalah...",
+    opsi: [
+      "A. Menambahkan satu sensor lagi sebagai backup",
+      "B. Menurunkan nilai threshold di kode program",
+      "C. Memeriksa modul relay dan pompa air — apakah menerima sinyal dari mikrokontroler dengan benar",
+      "D. Mengganti seluruh sistem dengan yang baru"
+    ],
+    kunci: "C",
+    penjelasan: "Jika kode benar dan sensor mendeteksi dengan tepat tetapi pompa tidak aktif, masalah ada di komponen aktuator: relay (yang meneruskan sinyal ke pompa) atau pompa air itu sendiri. Periksa apakah relay menerima sinyal dan apakah pompa mendapat arus listrik."
+  }
+];
+
+// ===== STATE =====
+let current = 0, score = 0, answered = false;
+let userAnswers = [];
+let timerInterval = null;
+let timeLeft = 90 * 60;
+let startTime = null;
+
+function startQuiz() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  startTime = Date.now();
+  startTimer();
+  loadQuestion();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const el = document.getElementById('timer');
+    const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+    const s = (timeLeft % 60).toString().padStart(2,'0');
+    el.textContent = m + ':' + s;
+    if (timeLeft <= 60) el.classList.add('danger');
+    else el.classList.remove('danger');
+    if (timeLeft <= 0) { clearInterval(timerInterval); showResult(); }
+  }, 1000);
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = SOAL[current];
+  document.getElementById('q-current').textContent = current + 1;
+  document.getElementById('progress-bar').style.width = ((current + 1) / 50 * 100) + '%';
+
+  // Meta tags
+  document.getElementById('q-meta').innerHTML = `
+    <span class="q-tag tag-materi">📘 ${q.materi}</span>
+    <span class="q-tag tag-kelas">Kelas ${q.kelas}</span>
+    <span class="q-tag tag-level">${q.level}</span>
+  `;
+  document.getElementById('question-text').textContent = q.no + '. ' + q.soal;
+
+  // Options
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opsi.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt.replace(/^[A-D]\.\s*/,'')}</span>`;
+    btn.onclick = () => selectAnswer(letters[i], btn, q);
+    grid.appendChild(btn);
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback-box');
+  fb.style.display = 'none';
+  fb.className = 'feedback-box';
+
+  // Next button
+  const btnNext = document.getElementById('btn-next');
+  btnNext.disabled = true;
+  const nl = document.getElementById('next-label');
+  nl.textContent = current < 49 ? '→' : '🏁 Lihat Hasil';
+
+  // Animate card
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'popIn 0.35s ease both';
+}
+
+function selectAnswer(letter, btn, q) {
+  if (answered) return;
+  answered = true;
+
+  const isCorrect = letter === q.kunci;
+  if (isCorrect) score++;
+  userAnswers[current] = { letter, correct: isCorrect, q };
+
+  // Style buttons
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    const l = b.querySelector('.opt-letter').textContent;
+    if (l === q.kunci) b.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+  else btn.classList.add('selected');
+
+  // Feedback
+  const fb = document.getElementById('feedback-box');
+  fb.style.display = 'block';
+  if (isCorrect) {
+    fb.className = 'feedback-box correct-fb';
+    document.getElementById('fb-title').innerHTML = '✅ Jawaban Benar! +1 Poin';
+  } else {
+    fb.className = 'feedback-box wrong-fb';
+    document.getElementById('fb-title').innerHTML = `❌ Salah. Jawaban yang benar: <strong>${q.kunci}</strong>`;
+  }
+  document.getElementById('fb-explain').textContent = q.penjelasan;
+
+  document.getElementById('live-score').textContent = score;
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  if (userAnswers[current] === undefined) userAnswers[current] = { letter: '-', correct: false, q: SOAL[current] };
+  current++;
+  if (current >= 50) { clearInterval(timerInterval); showResult(); }
+  else loadQuestion();
+}
+
+function showResult() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+
+  const correct = userAnswers.filter(a => a && a.correct).length;
+  const wrong = 50 - correct;
+  const pct = Math.round(correct / 50 * 100);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const em = Math.floor(elapsed / 60).toString().padStart(2,'0');
+  const es = (elapsed % 60).toString().padStart(2,'0');
+
+  // Emoji & grade
+  let emoji, title, msg, grade, gradeStyle;
+  if (pct >= 90) {
+    emoji = '🏆'; title = 'Luar Biasa!'; msg = 'Nilai sempurna! Kamu siap menghadapi ujian!';
+    grade = 'A - Sangat Baik'; gradeStyle = 'background:rgba(34,212,122,0.15);color:#22d47a;border:2px solid rgba(34,212,122,0.4)';
+  } else if (pct >= 80) {
+    emoji = '🎯'; title = 'Hebat!'; msg = 'Nilaimu sangat baik. Pertahankan!';
+    grade = 'B - Baik'; gradeStyle = 'background:rgba(79,142,247,0.15);color:#4f8ef7;border:2px solid rgba(79,142,247,0.4)';
+  } else if (pct >= 70) {
+    emoji = '👍'; title = 'Bagus!'; msg = 'Nilaimu sudah bagus, sedikit lagi sempurna!';
+    grade = 'C - Cukup Baik'; gradeStyle = 'background:rgba(167,139,250,0.15);color:#a78bfa;border:2px solid rgba(167,139,250,0.4)';
+  } else if (pct >= 60) {
+    emoji = '📚'; title = 'Terus Belajar!'; msg = 'Perlu lebih banyak latihan untuk hasil lebih baik.';
+    grade = 'D - Perlu Remedial'; gradeStyle = 'background:rgba(247,201,72,0.15);color:#f7c948;border:2px solid rgba(247,201,72,0.4)';
+  } else {
+    emoji = '💪'; title = 'Semangat!'; msg = 'Jangan menyerah! Pelajari pembahasannya dan coba lagi.';
+    grade = 'E - Belum Lulus'; gradeStyle = 'background:rgba(247,79,106,0.15);color:#f74f6a;border:2px solid rgba(247,79,106,0.4)';
+  }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('stat-time').textContent = em + ':' + es;
+  document.getElementById('ring-score').textContent = pct;
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-grade').setAttribute('style', gradeStyle);
+
+  // Ring animation
+  setTimeout(() => {
+    const ring = document.getElementById('ring-fill');
+    const circumference = 439.82;
+    const offset = circumference - (pct / 100 * circumference);
+    const color = pct >= 80 ? '#22d47a' : pct >= 60 ? '#4f8ef7' : '#f74f6a';
+    ring.style.stroke = color;
+    ring.style.strokeDashoffset = offset;
+  }, 300);
+
+  // Review
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  SOAL.forEach((q, i) => {
+    const ua = userAnswers[i];
+    const isCorr = ua && ua.correct;
+    const chosen = ua ? ua.letter : '-';
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorr ? 'r-correct' : 'r-wrong');
+    div.innerHTML = `
+      <div class="r-head">
+        <span class="r-num">SOAL ${q.no}</span>
+        <span class="r-icon">${isCorr ? '✅' : '❌'}</span>
+        <span class="q-tag tag-materi" style="font-size:9px;padding:2px 7px">${q.materi}</span>
+        <span class="q-tag tag-kelas" style="font-size:9px;padding:2px 7px">Kelas ${q.kelas}</span>
+      </div>
+      <div class="r-q">${q.soal}</div>
+      <div class="r-answers">
+        <div class="r-ans ${isCorr ? 'r-correct-ans' : 'r-wrong-ans'}">Jawabanmu: ${chosen} ${q.opsi.find(o=>o.startsWith(chosen)) || '-'}</div>
+        ${!isCorr ? `<div class="r-ans r-correct-ans">Jawaban Benar: ${q.kunci} ${q.opsi.find(o=>o.startsWith(q.kunci))}</div>` : ''}
+      </div>
+      <div class="r-explain">💡 ${q.penjelasan}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+function retryQuiz() {
+  current = 0; score = 0; answered = false;
+  userAnswers = []; timeLeft = 90 * 60;
+  clearInterval(timerInterval);
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('timer').textContent = '90:00';
+  document.getElementById('timer').classList.remove('danger');
+  document.getElementById('live-score').textContent = '0';
+  startQuiz();
+}
+</script>
+</body>
+</html>
